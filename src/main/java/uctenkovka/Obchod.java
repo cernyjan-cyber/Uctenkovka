@@ -15,9 +15,17 @@ public class Obchod {
     }
 
     public static Obchod nacti(Path soubor) throws IOException {
+
         String json = Files.readString(soubor);
         Gson gson = new Gson();
-        return gson.fromJson(json, Obchod.class);
+
+        Obchod obchod = gson.fromJson(json, Obchod.class);
+
+        if (obchod == null || obchod.nazev == null || obchod.nazev.isBlank() || obchod.adresa == null || obchod.adresa.isBlank()) {
+            throw new IOException("chybí název a adresa obchodu.");
+        }
+
+        return obchod;
     }
 
     public String getNazev() {
